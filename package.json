@@ -1,0 +1,27 @@
+{
+  "name": "extreme-nda-form",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:only": "vite build",
+    "pages:dev": "vite build && wrangler pages dev dist --compatibility-date 2024-11-01",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "docx-preview": "^0.3.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "spfx-leah-integration": "file:../spfx-leah-integration"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241022.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.4.5",
+    "vite": "^4.5.5",
+    "wrangler": "^3.91.0"
+  }
+}

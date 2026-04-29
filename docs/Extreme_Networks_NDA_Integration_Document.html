@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Extreme Networks — External NDA Intake & Leah CLM Integration</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #1c2340;
+    --purple: #7b2fbe;
+    --blue:   #2a5fdb;
+    --blue-lt:#eef3fd;
+    --green:  #15803d;
+    --red:    #c0392b;
+    --amber:  #b45309;
+    --t1:     #0f1c2e;
+    --t2:     #334155;
+    --t3:     #64748b;
+    --border: #cbd5e1;
+    --bg:     #f8fafc;
+  }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: #e8ecf0;
+    color: var(--t1);
+    -webkit-font-smoothing: antialiased;
+    font-size: 10.5pt;
+    line-height: 1.65;
+  }
+
+  /* ── Page Shell ── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    margin: 20px auto;
+    padding: 18mm 18mm 16mm;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ── Header Band ── */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 2.5px solid var(--navy);
+    margin-bottom: 22px;
+  }
+  .page-header-left { display: flex; align-items: center; gap: 10px; }
+  .page-logo {
+    width: 34px; height: 28px;
+    background: var(--purple);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .page-logo svg { display: block; }
+  .page-brand {
+    font-family: 'Sora', sans-serif;
+    font-size: 9pt; font-weight: 700;
+    color: var(--navy); letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .page-brand small { font-size: 7.5pt; font-weight: 400; color: var(--t3); display: block; }
+  .page-meta { font-size: 7.5pt; color: var(--t3); text-align: right; line-height: 1.6; }
+
+  /* ── Cover Page ── */
+  .cover-hero {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 32px 0 28px;
+    gap: 0;
+  }
+  .cover-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--blue-lt); border: 1.5px solid rgba(42,95,219,0.22);
+    color: var(--blue); border-radius: 999px;
+    padding: 5px 16px; font-size: 8pt; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .cover-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 26pt; font-weight: 800;
+    color: var(--navy); letter-spacing: -0.03em;
+    line-height: 1.15; margin-bottom: 10px;
+  }
+  .cover-title span { color: var(--purple); }
+  .cover-subtitle {
+    font-size: 12pt; color: var(--t2); font-weight: 400;
+    margin-bottom: 36px; max-width: 420px; line-height: 1.5;
+  }
+
+  .cover-divider {
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--purple) 0%, var(--blue) 50%, transparent 100%);
+    border-radius: 2px; margin-bottom: 32px;
+  }
+
+  .cover-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px; width: 100%; margin-bottom: 32px;
+  }
+  .cover-card {
+    background: var(--bg); border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 16px 14px; text-align: left;
+  }
+  .cover-card-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px; font-size: 16px;
+  }
+  .cover-card-icon.blue { background: var(--blue-lt); }
+  .cover-card-icon.purple { background: rgba(123,47,190,0.1); }
+  .cover-card-icon.green { background: rgba(21,128,61,0.1); }
+  .cover-card-label { font-size: 7pt; font-weight: 700; color: var(--t3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .cover-card-value { font-size: 9.5pt; font-weight: 700; color: var(--t1); line-height: 1.35; }
+
+  .cover-meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%;
+  }
+  .cover-meta-row {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 9px 12px;
+  }
+  .cover-meta-key { font-size: 7.5pt; color: var(--t3); font-weight: 600; width: 80px; flex-shrink: 0; }
+  .cover-meta-val { font-size: 8.5pt; color: var(--t1); font-weight: 600; }
+
+  /* ── Section Titles ── */
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 14pt; font-weight: 800;
+    color: var(--navy); letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 2px;
+    background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+    border-radius: 2px;
+  }
+  .section-desc {
+    font-size: 9pt; color: var(--t3); margin-bottom: 18px; line-height: 1.5;
+  }
+
+  .sub-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 10.5pt; font-weight: 700;
+    color: var(--navy); margin: 18px 0 8px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .sub-title .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--purple); flex-shrink: 0;
+  }
+
+  /* ── Body Text ── */
+  p { margin-bottom: 10px; font-size: 9.5pt; color: var(--t2); line-height: 1.65; }
+  strong { color: var(--t1); font-weight: 700; }
+
+  /* ── Architecture Diagram ── */
+  .arch-diagram {
+    background: var(--navy);
+    border-radius: 12px; padding: 20px 20px 16px;
+    margin: 18px 0; font-family: 'DM Sans', monospace;
+  }
+  .arch-row {
+    display: flex; align-items: center; gap: 0;
+    justify-content: center; margin-bottom: 6px;
+  }
+  .arch-box {
+    padding: 8px 13px; border-radius: 8px; text-align: center;
+    font-size: 8pt; font-weight: 700; line-height: 1.3;
+    border: 1.5px solid;
+  }
+  .arch-box.user { background: rgba(123,47,190,0.25); border-color: rgba(123,47,190,0.7); color: #d8b4fe; }
+  .arch-box.cf   { background: rgba(42,95,219,0.25);  border-color: rgba(42,95,219,0.7);  color: #93c5fd; }
+  .arch-box.kv   { background: rgba(245,158,11,0.2);  border-color: rgba(245,158,11,0.6); color: #fde68a; }
+  .arch-box.leah { background: rgba(21,128,61,0.2);   border-color: rgba(21,128,61,0.6);  color: #86efac; }
+  .arch-arrow {
+    color: rgba(255,255,255,0.35); font-size: 11pt;
+    padding: 0 8px; flex-shrink: 0; line-height: 1;
+  }
+  .arch-label {
+    color: rgba(255,255,255,0.45); font-size: 7pt;
+    text-align: center; margin-top: 2px; letter-spacing: 0.05em;
+  }
+
+  /* ── Flow Steps ── */
+  .flow-steps { display: flex; flex-direction: column; gap: 0; margin: 12px 0; }
+  .flow-step {
+    display: flex; align-items: flex-start; gap: 13px;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+  }
+  .flow-step:last-child { border-bottom: none; }
+  .flow-num {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    background: var(--navy); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8pt; font-weight: 800; margin-top: 1px;
+  }
+  .flow-content { flex: 1; }
+  .flow-title { font-size: 9.5pt; font-weight: 700; color: var(--t1); margin-bottom: 2px; }
+  .flow-desc { font-size: 8.5pt; color: var(--t3); line-height: 1.5; }
+  .flow-tag {
+    display: inline-flex; align-items: center;
+    font-size: 7pt; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+    margin-left: 6px; vertical-align: middle;
+  }
+  .flow-tag.api   { background: rgba(42,95,219,0.1);   color: var(--blue);   border: 1px solid rgba(42,95,219,0.2); }
+  .flow-tag.kv    { background: rgba(245,158,11,0.1);  color: #92400e;       border: 1px solid rgba(245,158,11,0.3); }
+  .flow-tag.bg    { background: rgba(123,47,190,0.1);  color: var(--purple); border: 1px solid rgba(123,47,190,0.2); }
+  .flow-tag.ok    { background: rgba(21,128,61,0.1);   color: var(--green);  border: 1px solid rgba(21,128,61,0.2); }
+
+  /* ── Info Boxes ── */
+  .info-box {
+    border-radius: 8px; padding: 12px 14px; margin: 12px 0; display: flex; gap: 11px;
+    border-left: 3.5px solid;
+  }
+  .info-box.blue   { background: var(--blue-lt); border-color: var(--blue); }
+  .info-box.green  { background: rgba(21,128,61,0.07); border-color: var(--green); }
+  .info-box.purple { background: rgba(123,47,190,0.07); border-color: var(--purple); }
+  .info-box.amber  { background: rgba(180,83,9,0.07); border-color: var(--amber); }
+  .info-box-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .info-box-content { flex: 1; }
+  .info-box-title { font-size: 8.5pt; font-weight: 800; color: var(--t1); margin-bottom: 3px; }
+  .info-box-body { font-size: 8.5pt; color: var(--t2); line-height: 1.55; }
+
+  /* ── Feature Grid ── */
+  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .feature-card {
+    border: 1.5px solid var(--border); border-radius: 9px; padding: 12px 13px;
+    background: var(--bg);
+  }
+  .feature-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .feature-card-icon {
+    width: 26px; height: 26px; border-radius: 6px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 13px;
+  }
+  .feature-card-title { font-size: 9pt; font-weight: 800; color: var(--t1); }
+  .feature-card-body { font-size: 8pt; color: var(--t3); line-height: 1.55; }
+  .feature-card-body ul { padding-left: 14px; }
+  .feature-card-body li { margin-bottom: 2px; }
+
+  /* ── Tech Stack Table ── */
+  .stack-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 8.5pt; }
+  .stack-table th {
+    background: var(--navy); color: white;
+    padding: 7px 10px; text-align: left; font-size: 7.5pt;
+    font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .stack-table th:first-child { border-radius: 8px 0 0 0; }
+  .stack-table th:last-child  { border-radius: 0 8px 0 0; }
+  .stack-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--t2); }
+  .stack-table tr:last-child td { border-bottom: none; }
+  .stack-table tr:nth-child(even) td { background: var(--bg); }
+  .stack-table .layer { font-weight: 800; color: var(--t1); }
+  .stack-table .tag {
+    display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 1px 6px;
+    border-radius: 4px; margin-right: 4px; vertical-align: middle;
+  }
+  .stack-table .tag.cf   { background: rgba(42,95,219,0.12); color: var(--blue); }
+  .stack-table .tag.ext  { background: rgba(21,128,61,0.12); color: var(--green); }
+  .stack-table .tag.lib  { background: rgba(123,47,190,0.12); color: var(--purple); }
+
+  /* ── Pricing Table ── */
+  .pricing-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 14px 0; }
+  .pricing-table th {
+    background: var(--navy); color: white;
+    padding: 8px 11px; text-align: left; font-size: 7.5pt;
+    font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .pricing-table th:first-child { border-radius: 8px 0 0 0; }
+  .pricing-table th:last-child  { border-radius: 0 8px 0 0; }
+  .pricing-table td { padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .pricing-table tr:last-child td { border-bottom: none; }
+  .pricing-table tr:nth-child(even) td { background: var(--bg); }
+  .pricing-table .resource { font-weight: 800; color: var(--t1); }
+  .pricing-table .free-val { color: var(--green); font-weight: 700; }
+  .pricing-table .paid-val { color: var(--blue); font-weight: 700; }
+  .pricing-table .cost-val { color: var(--purple); font-weight: 700; }
+  .pricing-table .note { font-size: 7.5pt; color: var(--t3); }
+
+  .tier-banner {
+    border-radius: 10px; padding: 14px 16px; margin: 14px 0;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .tier-banner.free   { background: rgba(21,128,61,0.08);  border: 1.5px solid rgba(21,128,61,0.25); }
+  .tier-banner.paid   { background: rgba(42,95,219,0.08);  border: 1.5px solid rgba(42,95,219,0.25); }
+  .tier-banner.custom { background: rgba(123,47,190,0.08); border: 1.5px solid rgba(123,47,190,0.25); }
+  .tier-banner-badge {
+    font-family: 'Sora', sans-serif; font-size: 10pt; font-weight: 800;
+    padding: 6px 14px; border-radius: 6px; flex-shrink: 0; white-space: nowrap;
+  }
+  .tier-banner.free   .tier-banner-badge { background: var(--green); color: white; }
+  .tier-banner.paid   .tier-banner-badge { background: var(--blue); color: white; }
+  .tier-banner.custom .tier-banner-badge { background: var(--purple); color: white; }
+  .tier-banner-body { flex: 1; }
+  .tier-banner-title { font-size: 9.5pt; font-weight: 800; color: var(--t1); margin-bottom: 3px; }
+  .tier-banner-desc  { font-size: 8.5pt; color: var(--t2); line-height: 1.5; }
+
+  .calc-box {
+    background: var(--navy); border-radius: 10px; padding: 16px 18px; margin: 14px 0; color: white;
+  }
+  .calc-box-title {
+    font-family: 'Sora', sans-serif; font-size: 10pt; font-weight: 700;
+    margin-bottom: 12px; opacity: 0.9; display: flex; align-items: center; gap: 8px;
+  }
+  .calc-row { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 8.5pt; }
+  .calc-row:last-child { border-bottom: none; }
+  .calc-row .label { color: rgba(255,255,255,0.65); }
+  .calc-row .value { font-weight: 700; color: #a5f3fc; }
+  .calc-row.total .label { color: white; font-weight: 700; }
+  .calc-row.total .value { color: #fde68a; font-size: 10pt; }
+
+  /* ── Page Footer ── */
+  .page-footer {
+    position: absolute; bottom: 10mm; left: 18mm; right: 18mm;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border); padding-top: 6px;
+    font-size: 7pt; color: var(--t3);
+  }
+
+  /* ── Pill Tags ── */
+  .pill {
+    display: inline-flex; align-items: center;
+    font-size: 7pt; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+  }
+  .pill.blue   { background: rgba(42,95,219,0.1);  color: var(--blue);   border: 1px solid rgba(42,95,219,0.2); }
+  .pill.purple { background: rgba(123,47,190,0.1); color: var(--purple); border: 1px solid rgba(123,47,190,0.2); }
+  .pill.green  { background: rgba(21,128,61,0.1);  color: var(--green);  border: 1px solid rgba(21,128,61,0.2); }
+  .pill.amber  { background: rgba(180,83,9,0.1);   color: var(--amber);  border: 1px solid rgba(180,83,9,0.2); }
+
+  /* ── Lists ── */
+  ul.doc-list { padding-left: 16px; margin: 8px 0 12px; }
+  ul.doc-list li { font-size: 9pt; color: var(--t2); margin-bottom: 5px; line-height: 1.55; }
+  ul.doc-list li strong { color: var(--t1); }
+
+  /* ── Print ── */
+  @media print {
+    body { background: white; }
+    .page { margin: 0; box-shadow: none; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     PAGE 1 — COVER / EXECUTIVE SUMMARY
+     ════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-logo">
+        <svg width="20" height="16" viewBox="0 0 22 18" fill="white"><rect x="0" y="0" width="22" height="4" rx="1.5"/><rect x="0" y="7" width="15" height="4" rx="1.5"/><rect x="0" y="14" width="22" height="4" rx="1.5"/></svg>
+      </div>
+      <div class="page-brand">
+        Extreme Networks
+        <small>NDA Intake &amp; Leah CLM Integration</small>
+      </div>
+    </div>
+    <div class="page-meta">
+      POC Technical Overview<br>
+      April 2026 &nbsp;|&nbsp; Confidential
+    </div>
+  </div>
+
+  <div class="cover-hero">
+    <div class="cover-badge">✦ &nbsp; Proof of Concept — Ready</div>
+
+    <div class="cover-title">
+      External NDA Intake &<br>
+      <span>Leah CLM Integration</span>
+    </div>
+    <div class="cover-subtitle">
+      A fully cloud-native, serverless integration connecting a branded external intake portal directly to Leah CLM — enabling end-to-end NDA lifecycle automation.
+    </div>
+
+    <div class="cover-divider"></div>
+
+    <div class="cover-grid">
+      <div class="cover-card">
+        <div class="cover-card-icon blue">🌐</div>
+        <div class="cover-card-label">Portal Type</div>
+        <div class="cover-card-value">Public-facing, branded intake form on Cloudflare global edge</div>
+      </div>
+      <div class="cover-card">
+        <div class="cover-card-icon purple">⚡</div>
+        <div class="cover-card-label">Backend</div>
+        <div class="cover-card-value">Serverless API workers — zero infrastructure to manage</div>
+      </div>
+      <div class="cover-card">
+        <div class="cover-card-icon green">📄</div>
+        <div class="cover-card-label">CLM Integration</div>
+        <div class="cover-card-value">Full Leah CLM workflow: create → generate → e-sign</div>
+      </div>
+    </div>
+
+    <div class="cover-meta-grid">
+      <div class="cover-meta-row">
+        <div class="cover-meta-key">Client</div>
+        <div class="cover-meta-val">Extreme Networks</div>
+      </div>
+      <div class="cover-meta-row">
+        <div class="cover-meta-key">CLM Platform</div>
+        <div class="cover-meta-val">Leah CLM (Integreon)</div>
+      </div>
+      <div class="cover-meta-row">
+        <div class="cover-meta-key">Hosting</div>
+        <div class="cover-meta-val">Cloudflare Pages + Workers</div>
+      </div>
+      <div class="cover-meta-row">
+        <div class="cover-meta-key">Status</div>
+        <div class="cover-meta-val" style="color:var(--green)">✓ &nbsp;POC Complete &amp; Deployed</div>
+      </div>
+      <div class="cover-meta-row">
+        <div class="cover-meta-key">Contract Type</div>
+        <div class="cover-meta-val">Non-Disclosure Agreement (NDA)</div>
+      </div>
+      <div class="cover-meta-row">
+        <div class="cover-meta-key">Document</div>
+        <div class="cover-meta-val">Version 1.0 — High Level Overview</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Extreme Networks — External NDA Intake &amp; Leah CLM Integration</span>
+    <span>Page 1 of 6 &nbsp;|&nbsp; Confidential</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     PAGE 2 — SYSTEM ARCHITECTURE
+     ════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-logo">
+        <svg width="20" height="16" viewBox="0 0 22 18" fill="white"><rect x="0" y="0" width="22" height="4" rx="1.5"/><rect x="0" y="7" width="15" height="4" rx="1.5"/><rect x="0" y="14" width="22" height="4" rx="1.5"/></svg>
+      </div>
+      <div class="page-brand">Extreme Networks<small>System Architecture</small></div>
+    </div>
+    <div class="page-meta">Technical Overview · April 2026</div>
+  </div>
+
+  <div class="section-title">System Architecture &amp; Components</div>
+  <p class="section-desc">The solution is built on three tiers: a React-based browser frontend, a serverless Cloudflare Workers API middleware layer, and the Leah CLM backend. No dedicated servers are required — everything runs on Cloudflare's global edge network.</p>
+
+  <!-- Architecture Diagram -->
+  <div class="arch-diagram">
+    <div class="arch-row">
+      <div class="arch-box user" style="min-width:120px">👤 End User<br><span style="font-size:7pt;opacity:0.8">Browser / Any Device</span></div>
+    </div>
+    <div class="arch-row"><div class="arch-arrow">↕</div></div>
+    <div class="arch-row">
+      <div class="arch-box cf" style="min-width:200px">🌐 Cloudflare Pages<br><span style="font-size:7pt;opacity:0.8">React + Vite SPA · Global CDN · HTTPS</span></div>
+    </div>
+    <div class="arch-row"><div class="arch-arrow">↕</div></div>
+    <div class="arch-row" style="gap:12px;">
+      <div class="arch-box cf" style="min-width:170px">⚡ Cloudflare Workers<br><span style="font-size:7pt;opacity:0.8">API Middleware · Auth Proxy · 14 Routes</span></div>
+      <div class="arch-arrow">↔</div>
+      <div class="arch-box kv" style="min-width:150px">🗄️ Cloudflare KV<br><span style="font-size:7pt;opacity:0.8">Token Cache · Job Status · Debug Logs</span></div>
+    </div>
+    <div class="arch-row"><div class="arch-arrow">↕</div></div>
+    <div class="arch-row" style="gap:12px;">
+      <div class="arch-box leah" style="min-width:145px">🟢 Leah Old Prod<br><span style="font-size:7pt;opacity:0.8">cpaimt_api · Questionnaire<br>File Upload · eSign · Versions</span></div>
+      <div class="arch-arrow">⟵</div>
+      <div class="arch-box leah" style="min-width:145px">🟢 Leah New Cloud<br><span style="font-size:7pt;opacity:0.8">Contract Request CRUD<br>Master Data · User Lookup</span></div>
+    </div>
+    <div class="arch-label">▲ All communication is over HTTPS · Bearer token auth · Cloudflare handles TLS termination</div>
+  </div>
+
+  <div class="sub-title"><span class="dot"></span> Component Breakdown</div>
+
+  <table class="stack-table">
+    <thead>
+      <tr>
+        <th style="width:23%">Component</th>
+        <th style="width:25%">Technology</th>
+        <th>Role &amp; Responsibility</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="layer">Frontend SPA</td>
+        <td><span class="tag lib">React 18</span><span class="tag lib">TypeScript</span><span class="tag lib">Vite</span></td>
+        <td>3-pane progressive form UI. Handles all form state, validation, file selection, signatory management, and user search. Communicates only with Cloudflare Worker endpoints — never directly with Leah.</td>
+      </tr>
+      <tr>
+        <td class="layer">CDN / Hosting</td>
+        <td><span class="tag cf">Cloudflare Pages</span></td>
+        <td>Static asset delivery from Cloudflare's global edge network (300+ PoPs). Zero-downtime deployments via <code>wrangler pages deploy</code>. Free SSL, custom domains, Git-integrated CI/CD.</td>
+      </tr>
+      <tr>
+        <td class="layer">API Middleware</td>
+        <td><span class="tag cf">CF Workers (Functions)</span></td>
+        <td>14 serverless route handlers that proxy requests to Leah. Manages authentication tokens, transforms payloads, buffers multipart uploads, and runs background version-generation jobs via <code>waitUntil()</code>.</td>
+      </tr>
+      <tr>
+        <td class="layer">State / Cache</td>
+        <td><span class="tag cf">Cloudflare KV</span></td>
+        <td>Key-value store used for: (1) caching Leah auth tokens with TTL to avoid repeated auth calls, (2) storing background job status (pending → ready → complete), (3) storing debug logs per request.</td>
+      </tr>
+      <tr>
+        <td class="layer">Leah CLM APIs</td>
+        <td><span class="tag ext">REST APIs</span></td>
+        <td>Two Leah API environments are used: <em>Old Prod</em> (<code>cpaimt_api</code>) for document generation, file upload, e-signing and version snapshots; <em>New Cloud</em> for contract request CRUD and master data (clients, templates, users).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="info-box purple">
+    <div class="info-box-icon">💡</div>
+    <div class="info-box-content">
+      <div class="info-box-title">Why Cloudflare Workers as Middleware?</div>
+      <div class="info-box-body">The browser cannot call Leah APIs directly because they require a service account credential and are on a private network. The Cloudflare Worker acts as a secure, serverless proxy — it holds credentials in environment variables, manages token lifecycle, and exposes only the data the frontend needs. This keeps Leah credentials completely out of the browser at all times.</div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Extreme Networks — External NDA Intake &amp; Leah CLM Integration</span>
+    <span>Page 2 of 6 &nbsp;|&nbsp; Confidential</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     PAGE 3 — INTEGRATION FLOWS
+     ════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-logo">
+        <svg width="20" height="16" viewBox="0 0 22 18" fill="white"><rect x="0" y="0" width="22" height="4" rx="1.5"/><rect x="0" y="7" width="15" height="4" rx="1.5"/><rect x="0" y="14" width="22" height="4" rx="1.5"/></svg>
+      </div>
+      <div class="page-brand">Extreme Networks<small>Integration Flows</small></div>
+    </div>
+    <div class="page-meta">Technical Overview · April 2026</div>
+  </div>
+
+  <div class="section-title">End-to-End Integration Flows</div>
+  <p class="section-desc">Every NDA submission follows one of two paths depending on the request type selected by the user. Both paths share a common contract-creation step and background processing engine.</p>
+
+  <div class="sub-title"><span class="dot"></span> Flow A — Author NDA (Generate from Template)</div>
+  <p>The user selects an existing Leah template. The system fetches the questionnaire definition, submits it to Leah's document-generation engine, and polls until a version snapshot is created. Used when Extreme Networks drives the NDA language.</p>
+
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <div class="flow-title">Contract Request Created <span class="flow-tag api">New Cloud API</span></div>
+        <div class="flow-desc">Frontend posts party details, assignees, custom fields and <code>isUploadedContract: false</code> to <code>POST /api/nda/create</code>. Worker proxies to Leah New Cloud and returns a <strong>requestId</strong> — the unique identifier for the whole NDA lifecycle.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <div class="flow-title">Background Job Dispatched <span class="flow-tag bg">waitUntil</span></div>
+        <div class="flow-desc">The frontend fires <code>POST /api/nda/process</code>. The CF Worker accepts instantly and returns HTTP 200, then continues the long-running generation job in the background via <code>ctx.waitUntil()</code> — allowing the user to see the success screen without waiting.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <div class="flow-title">Template &amp; Questionnaire Fetched <span class="flow-tag api">Old Prod API</span></div>
+        <div class="flow-desc"><code>GET /v1/Questionnaire</code> retrieves the template's questionnaire JSON from Leah Old Prod. This is then immediately POSTed back as a multipart form to <code>POST /v1/Questionnaire</code> to trigger document generation.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-content">
+        <div class="flow-title">Version ID Resolved via Polling <span class="flow-tag kv">KV Status</span></div>
+        <div class="flow-desc">The background job polls <code>GET /v1/snapshot/versions</code> every 3 seconds (up to 48 seconds / 16 attempts) until Leah confirms the generated document version. The <strong>versionId</strong> is essential for e-signing.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <div class="flow-content">
+        <div class="flow-title">E-Signature Request Sent <span class="flow-tag ok">eSign API</span></div>
+        <div class="flow-desc">Once version is ready, <code>POST /v1/contracteSign</code> is called with all signatories, the email subject/message, the versionId as supporting document, and the contractId resolved from the contract detail endpoint. Signatories receive email invitations.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-title"><span class="dot"></span> Flow B — Upload Counterparty Paper</div>
+  <p>The counterparty provides their own NDA draft. The user uploads it directly. The system attaches it to the Leah contract record and routes it for e-signing.</p>
+
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <div class="flow-title">Contract Request Created <span class="flow-tag api">New Cloud API</span></div>
+        <div class="flow-desc">Same as Flow A, but with <code>isUploadedContract: true</code>. No template ID is required. Leah creates the contract record ready to accept an uploaded document.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <div class="flow-title">File Uploaded to Leah <span class="flow-tag api">Old Prod API</span></div>
+        <div class="flow-desc">The browser's file (PDF or DOCX, max 20 MB) is POSTed as multipart/form-data to <code>POST /v1/contractfile/upload</code> with <code>IsContractVersion: true</code>. The response returns a <strong>contractFileId</strong> which acts as the document version identifier.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <div class="flow-title">File ID Resolved (3-tier fallback) <span class="flow-tag bg">Background</span></div>
+        <div class="flow-desc">The background job uses the <strong>contractFileId</strong> from the upload response as the primary version ID. If not available, it polls <code>GET /v1/contractfile</code>, then tries <code>/v1/snapshot/versions</code>, and finally falls back to the requestId — ensuring e-sign is always attempted.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-content">
+        <div class="flow-title">E-Signature Request Sent <span class="flow-tag ok">eSign API</span></div>
+        <div class="flow-desc">Identical to Flow A. The uploaded document is sent to all signatories via Leah's e-signature engine using the resolved file ID as the supporting document reference.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box amber">
+    <div class="info-box-icon">⚙️</div>
+    <div class="info-box-content">
+      <div class="info-box-title">Background Processing with waitUntil</div>
+      <div class="info-box-body">Cloudflare Workers have a hard 30-second CPU time limit per request. Document generation in Leah can take up to 60 seconds. <code>ctx.waitUntil()</code> solves this by letting the Worker respond immediately to the browser and continue background processing (polling, version resolution, e-sign) asynchronously — all within Cloudflare's infrastructure at no extra cost.</div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Extreme Networks — External NDA Intake &amp; Leah CLM Integration</span>
+    <span>Page 3 of 6 &nbsp;|&nbsp; Confidential</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     PAGE 4 — FORM FEATURES & USER EXPERIENCE
+     ════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-logo">
+        <svg width="20" height="16" viewBox="0 0 22 18" fill="white"><rect x="0" y="0" width="22" height="4" rx="1.5"/><rect x="0" y="7" width="15" height="4" rx="1.5"/><rect x="0" y="14" width="22" height="4" rx="1.5"/></svg>
+      </div>
+      <div class="page-brand">Extreme Networks<small>Form Features &amp; UX</small></div>
+    </div>
+    <div class="page-meta">Technical Overview · April 2026</div>
+  </div>
+
+  <div class="section-title">Form Design &amp; Capabilities</div>
+  <p class="section-desc">The intake form is structured as a guided 3-pane progressive wizard with a persistent sidebar navigation, live validation, and a full confirmation review before any data is submitted to Leah.</p>
+
+  <div class="sub-title"><span class="dot"></span> 3-Pane Guided Wizard</div>
+
+  <div style="display:flex; gap:8px; margin: 10px 0 16px;">
+    <div style="flex:1; background:var(--navy); border-radius:9px; padding:12px 13px; color:white;">
+      <div style="font-family:'Sora',sans-serif; font-size:9pt; font-weight:800; margin-bottom:6px; color:#93c5fd;">Pane 1 · Parties</div>
+      <ul style="font-size:7.5pt; color:rgba(255,255,255,0.72); padding-left:14px; line-height:1.8;">
+        <li>Counterparty search &amp; create</li>
+        <li>Legal entity search &amp; create</li>
+        <li>Requestor &amp; Assignee selection</li>
+      </ul>
+    </div>
+    <div style="flex:1; background:var(--navy); border-radius:9px; padding:12px 13px; color:white;">
+      <div style="font-family:'Sora',sans-serif; font-size:9pt; font-weight:800; margin-bottom:6px; color:#93c5fd;">Pane 2 · Contract</div>
+      <ul style="font-size:7.5pt; color:rgba(255,255,255,0.72); padding-left:14px; line-height:1.8;">
+        <li>Author or Upload mode selection</li>
+        <li>Template cards with live preview</li>
+        <li>Dynamic intake field groups</li>
+      </ul>
+    </div>
+    <div style="flex:1; background:var(--navy); border-radius:9px; padding:12px 13px; color:white;">
+      <div style="font-family:'Sora',sans-serif; font-size:9pt; font-weight:800; margin-bottom:6px; color:#93c5fd;">Pane 3 · Signatories</div>
+      <ul style="font-size:7.5pt; color:rgba(255,255,255,0.72); padding-left:14px; line-height:1.8;">
+        <li>Internal + external signatory rows</li>
+        <li>Auto e-sign toggle &amp; email setup</li>
+        <li>Review &amp; Submit confirmation modal</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-card-icon" style="background:rgba(42,95,219,0.1);">🔍</div>
+        <div class="feature-card-title">Live Counterparty Search</div>
+      </div>
+      <div class="feature-card-body">
+        Debounced real-time search against Leah's client database as the user types. When no match is found, an inline <strong>"Add New Counterparty"</strong> panel appears allowing creation with full address, contact details, and country lookup — all without leaving the form.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-card-icon" style="background:rgba(123,47,190,0.1);">🏛️</div>
+        <div class="feature-card-title">Legal Entity Management</div>
+      </div>
+      <div class="feature-card-body">
+        Searchable Leah legal party directory for selecting the correct Extreme Networks signing entity. Supports inline creation of new legal parties with full address. Selected entity displays address confirmation card for verification.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-card-icon" style="background:rgba(21,128,61,0.1);">👁️</div>
+        <div class="feature-card-title">Template Preview</div>
+      </div>
+      <div class="feature-card-body">
+        Before selecting a template, users can click <em>"Preview template"</em> to open a full document viewer. PDF templates render in an iframe; DOCX templates are rendered live in the browser using the <code>docx-preview</code> library — no download required.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-card-icon" style="background:rgba(180,83,9,0.1);">📤</div>
+        <div class="feature-card-title">Drag &amp; Drop File Upload</div>
+      </div>
+      <div class="feature-card-body">
+        In upload mode, users can drag and drop or click to browse for a PDF or DOCX file (max 20 MB). Client-side file-type and size validation prevents invalid uploads before they reach the server.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-card-icon" style="background:rgba(42,95,219,0.1);">✏️</div>
+        <div class="feature-card-title">Dynamic Intake Fields</div>
+      </div>
+      <div class="feature-card-body">
+        Custom fields configured in Leah (text, date, dropdown, checkbox, textarea, number) are loaded dynamically from the Leah master data API and rendered automatically — no code changes needed when Leah admins add or modify fields.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-card-icon" style="background:rgba(21,128,61,0.1);">✅</div>
+        <div class="feature-card-title">Confirmation Modal &amp; Receipt</div>
+      </div>
+      <div class="feature-card-body">
+        Before submitting, a full summary modal shows all parties, contract details, signatories, and e-sign settings for review. After success, a <strong>PNG receipt</strong> can be downloaded containing all submission details including the Leah reference ID.
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box green">
+    <div class="info-box-icon">🔒</div>
+    <div class="info-box-content">
+      <div class="info-box-title">Client-Side Validation Highlights</div>
+      <div class="info-box-body">RFC-compliant email validation on all signatory and counterparty email fields (validated on blur). File type and size validation before upload. Required field enforcement with inline error messages. The submit button remains disabled until all required fields are complete and all email addresses are valid. Invalid signatory emails block progression to Pane 3.</div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Extreme Networks — External NDA Intake &amp; Leah CLM Integration</span>
+    <span>Page 4 of 6 &nbsp;|&nbsp; Confidential</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     PAGE 5 — SECURITY, RELIABILITY & OPERATIONS
+     ════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-logo">
+        <svg width="20" height="16" viewBox="0 0 22 18" fill="white"><rect x="0" y="0" width="22" height="4" rx="1.5"/><rect x="0" y="7" width="15" height="4" rx="1.5"/><rect x="0" y="14" width="22" height="4" rx="1.5"/></svg>
+      </div>
+      <div class="page-brand">Extreme Networks<small>Security, Reliability &amp; Operations</small></div>
+    </div>
+    <div class="page-meta">Technical Overview · April 2026</div>
+  </div>
+
+  <div class="section-title">Security, Reliability &amp; Operational Design</div>
+  <p class="section-desc">The integration is designed for enterprise reliability with zero-trust credential handling, multi-layer resilience, and full observability without requiring any dedicated logging infrastructure.</p>
+
+  <div class="sub-title"><span class="dot"></span> Authentication &amp; Credential Security</div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-card-icon" style="background:rgba(42,95,219,0.1);">🔑</div>
+        <div class="feature-card-title">Service Account Token Caching</div>
+      </div>
+      <div class="feature-card-body">
+        Leah auth tokens are obtained via <code>grant_type: password</code> against the Leah auth server. The token is cached in Cloudflare KV with a 50-minute TTL — avoiding a round-trip auth call on every API request. Cache is automatically refreshed on expiry with no downtime.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-card-icon" style="background:rgba(123,47,190,0.1);">🛡️</div>
+        <div class="feature-card-title">Zero Credentials in Browser</div>
+      </div>
+      <div class="feature-card-body">
+        All Leah API credentials (<code>username</code>, <code>password</code>, <code>tenant</code>, API base URLs) are stored as Cloudflare Worker environment secrets. The browser never sees them. The frontend only communicates with Cloudflare Worker endpoints under the same domain.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-card-icon" style="background:rgba(180,83,9,0.1);">🔄</div>
+        <div class="feature-card-title">Dual API Strategy</div>
+      </div>
+      <div class="feature-card-body">
+        Two Leah environments are used deliberately: the <em>New Cloud</em> API for contract CRUD (modern REST), and the <em>Old Prod</em> API for document generation, file upload, and e-signing (where the full feature set is only available). This avoids capability gaps in either environment.
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-header">
+        <div class="feature-card-icon" style="background:rgba(21,128,61,0.1);">📊</div>
+        <div class="feature-card-title">Debug Logging via KV</div>
+      </div>
+      <div class="feature-card-body">
+        Every background job writes timestamped step-by-step debug entries to KV under <code>dbg-{requestId}-{step}</code> keys (2-hour TTL). This allows retrospective inspection of any failed submission without requiring external logging infrastructure.
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-title"><span class="dot"></span> Resilience Patterns</div>
+
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-num" style="background:var(--purple);">R1</div>
+      <div class="flow-content">
+        <div class="flow-title">Early Return + Background Processing</div>
+        <div class="flow-desc">The browser receives a success response immediately after the contract record is created. Version generation, file upload confirmation, and e-signing happen asynchronously in the Worker background. This means the user is never blocked waiting for Leah's document engine.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num" style="background:var(--purple);">R2</div>
+      <div class="flow-content">
+        <div class="flow-title">Upload Mode — 3-Tier Version ID Resolution</div>
+        <div class="flow-desc">For uploaded documents, the system tries three sources in order: (1) the contractFileId from the upload API response, (2) polling <code>GET /v1/contractfile</code>, (3) polling <code>GET /v1/snapshot/versions</code>. If all fail, the requestId is used as a proxy — e-sign is still attempted rather than failing silently.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num" style="background:var(--purple);">R3</div>
+      <div class="flow-content">
+        <div class="flow-title">contractId Resolution for eSign</div>
+        <div class="flow-desc">The Leah eSign API requires the internal <code>recordId</code> (not the <code>requestId</code>). The process worker fetches this from the contract-detail endpoint and falls back gracefully to using <code>requestId</code> if the detail endpoint is unavailable — ensuring eSign is never skipped due to a missing ID.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num" style="background:var(--purple);">R4</div>
+      <div class="flow-content">
+        <div class="flow-title">Never-Break Background Job Design</div>
+        <div class="flow-desc">The entire background job is wrapped in a try/catch. Individual steps (template lookup, contractfile polling, detail fetch) each have their own error handling and log failures without aborting the job — the next step always runs unless it's fundamentally impossible to proceed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-title" style="margin-top:14px;"><span class="dot"></span> Deployment &amp; Operations</div>
+
+  <ul class="doc-list">
+    <li><strong>Single Command Deployment:</strong> The entire platform (frontend + 14 Worker routes + KV bindings) deploys with one <code>wrangler pages deploy</code> command. Rollbacks are instant via Cloudflare's deployment history.</li>
+    <li><strong>No Servers to Manage:</strong> Zero virtual machines, containers, or servers. Cloudflare handles scaling, availability (SLA 99.9%+), global distribution, and DDoS protection automatically.</li>
+    <li><strong>CORS Handling:</strong> All Worker routes include proper CORS preflight (<code>OPTIONS</code>) handlers returning <code>Access-Control-Allow-Origin: *</code> with supported methods and headers — ensuring the form works from any domain.</li>
+    <li><strong>Environment Isolation:</strong> Cloudflare supports separate preview and production environments. Every pull request gets its own preview URL, enabling safe testing before production deployment.</li>
+  </ul>
+
+  <div class="page-footer">
+    <span>Extreme Networks — External NDA Intake &amp; Leah CLM Integration</span>
+    <span>Page 5 of 6 &nbsp;|&nbsp; Confidential</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     PAGE 6 — PRICING & COST ESTIMATES
+     ════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-logo">
+        <svg width="20" height="16" viewBox="0 0 22 18" fill="white"><rect x="0" y="0" width="22" height="4" rx="1.5"/><rect x="0" y="7" width="15" height="4" rx="1.5"/><rect x="0" y="14" width="22" height="4" rx="1.5"/></svg>
+      </div>
+      <div class="page-brand">Extreme Networks<small>Pricing &amp; Capacity Estimates</small></div>
+    </div>
+    <div class="page-meta">Technical Overview · April 2026</div>
+  </div>
+
+  <div class="section-title">Cloudflare Pricing &amp; Capacity Planning</div>
+  <p class="section-desc">The solution runs entirely on Cloudflare's developer platform. Infrastructure costs are based on API request volume and KV storage — not on server uptime. Below is a full breakdown of free-tier capacity, per-request costs, and paid-tier pricing as of 2025–2026.</p>
+
+  <!-- Tier Banners -->
+  <div class="tier-banner free">
+    <div class="tier-banner-badge">FREE TIER</div>
+    <div class="tier-banner-body">
+      <div class="tier-banner-title">Cloudflare Workers Free Plan — $0 / month</div>
+      <div class="tier-banner-desc">Includes Cloudflare Pages hosting, Workers, KV, and all routing. Sufficient for POC, low-volume testing, and internal pilots up to ~3,300 NDA requests per month.</div>
+    </div>
+  </div>
+
+  <!-- Detailed Pricing Table -->
+  <table class="pricing-table">
+    <thead>
+      <tr>
+        <th style="width:22%">Resource</th>
+        <th style="width:24%">Free Tier Limit</th>
+        <th style="width:24%">Workers Paid Included</th>
+        <th>Overage Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="resource">Worker Requests<br><span class="note">API calls to CF functions</span></td>
+        <td class="free-val">100,000 / day<br><span class="note">≈ 3M / month</span></td>
+        <td class="paid-val">10,000,000 / month</td>
+        <td class="cost-val">$0.30 per million<br><span class="note">above 10M/month</span></td>
+      </tr>
+      <tr>
+        <td class="resource">CF Pages Hosting<br><span class="note">Static asset delivery</span></td>
+        <td class="free-val">Unlimited bandwidth<br>500 builds / month</td>
+        <td class="paid-val">Unlimited<br>5,000 builds / month</td>
+        <td class="cost-val">No charge<br><span class="note">Bandwidth always free</span></td>
+      </tr>
+      <tr>
+        <td class="resource">KV Reads<br><span class="note">Token cache, status checks</span></td>
+        <td class="free-val">100,000 / day<br><span class="note">≈ 3M / month</span></td>
+        <td class="paid-val">10,000,000 / month</td>
+        <td class="cost-val">$0.50 per million<br><span class="note">above 10M/month</span></td>
+      </tr>
+      <tr>
+        <td class="resource">KV Writes<br><span class="note">Job status, debug logs</span></td>
+        <td class="free-val">1,000 / day<br><span class="note">≈ 30,000 / month</span></td>
+        <td class="paid-val">1,000,000 / month</td>
+        <td class="cost-val">$5.00 per million<br><span class="note">above 1M/month</span></td>
+      </tr>
+      <tr>
+        <td class="resource">KV Storage<br><span class="note">Cached data, logs (2hr TTL)</span></td>
+        <td class="free-val">1 GB total</td>
+        <td class="paid-val">1 GB included</td>
+        <td class="cost-val">$0.50 per GB/month</td>
+      </tr>
+      <tr>
+        <td class="resource">CPU Time<br><span class="note">Per Worker invocation</span></td>
+        <td class="free-val">10ms CPU / request<br>No monthly cap</td>
+        <td class="paid-val">30M CPU-ms / month</td>
+        <td class="cost-val">$0.02 per million CPU-ms</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Worker calls per request -->
+  <div class="sub-title"><span class="dot"></span> Worker API Calls Per NDA Request</div>
+
+  <div class="calc-box">
+    <div class="calc-box-title">📊 &nbsp;Cloudflare API Calls per Single NDA Submission (Worst Case)</div>
+    <div class="calc-row"><div class="label">Auth token check (KV read + possible auth POST)</div><div class="value">2 calls</div></div>
+    <div class="calc-row"><div class="label">Counterparty search (client lookup)</div><div class="value">1 call</div></div>
+    <div class="calc-row"><div class="label">Client address fetch</div><div class="value">1 call</div></div>
+    <div class="calc-row"><div class="label">Legal entity search</div><div class="value">1 call</div></div>
+    <div class="calc-row"><div class="label">User / template / master data loads</div><div class="value">3 calls</div></div>
+    <div class="calc-row"><div class="label">Contract create + upload (if upload mode)</div><div class="value">2 calls</div></div>
+    <div class="calc-row"><div class="label">Background: questionnaire GET + POST, version poll (avg 4×)</div><div class="value">6 calls</div></div>
+    <div class="calc-row"><div class="label">Background: contract detail + eSign</div><div class="value">2 calls</div></div>
+    <div class="calc-row"><div class="label">KV writes (status updates + debug logs ~15)</div><div class="value">15 KV writes</div></div>
+    <div class="calc-row total"><div class="label">Total CF Worker calls per NDA ≈</div><div class="value">~18 requests + 15 KV writes</div></div>
+  </div>
+
+  <!-- Free Tier Capacity -->
+  <div class="sub-title"><span class="dot"></span> Free Tier NDA Capacity</div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+    <div style="background:rgba(21,128,61,0.08); border:1.5px solid rgba(21,128,61,0.25); border-radius:9px; padding:12px 14px;">
+      <div style="font-size:8pt; font-weight:700; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">Daily Free Capacity</div>
+      <div style="font-family:'Sora',sans-serif; font-size:18pt; font-weight:800; color:var(--green);">~111</div>
+      <div style="font-size:8pt; color:var(--t2);">NDA requests/day<br><span style="color:var(--t3);">100K Worker calls ÷ 18 calls/NDA</span></div>
+    </div>
+    <div style="background:rgba(21,128,61,0.08); border:1.5px solid rgba(21,128,61,0.25); border-radius:9px; padding:12px 14px;">
+      <div style="font-size:8pt; font-weight:700; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">Monthly Free Capacity</div>
+      <div style="font-family:'Sora',sans-serif; font-size:18pt; font-weight:800; color:var(--green);">~3,300</div>
+      <div style="font-size:8pt; color:var(--t2);">NDA requests/month<br><span style="color:var(--t3);">Limited by KV writes: 30K ÷ 9 writes/NDA</span></div>
+    </div>
+  </div>
+
+  <!-- Paid Tier -->
+  <div class="tier-banner paid">
+    <div class="tier-banner-badge">PAID — $5/mo</div>
+    <div class="tier-banner-body">
+      <div class="tier-banner-title">Workers Standard Plan — $5 USD / month (flat)</div>
+      <div class="tier-banner-desc">Includes 10M Worker requests + 1M KV writes/month. Supports <strong>~111,000 NDA submissions/month</strong> (limited by KV writes: 1M ÷ 9/NDA). Realistically sufficient for any enterprise NDA volume. Overage costs are negligible at NDA scale — a company submitting 500 NDAs/month pays <strong>effectively $5/month total</strong>.</div>
+    </div>
+  </div>
+
+  <table class="pricing-table" style="margin-top:6px;">
+    <thead>
+      <tr>
+        <th>Monthly NDA Volume</th>
+        <th>Estimated CF Cost</th>
+        <th>Plan Required</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>0 – 3,300 requests</td>
+        <td class="free-val">$0.00 / month</td>
+        <td>Free Tier</td>
+        <td class="note">POC, pilot, low-volume</td>
+      </tr>
+      <tr>
+        <td>3,300 – 111,000 requests</td>
+        <td class="paid-val">$5.00 / month</td>
+        <td>Workers Standard</td>
+        <td class="note">Covers typical enterprise use</td>
+      </tr>
+      <tr>
+        <td>111,000 – 500,000 requests</td>
+        <td class="cost-val">~$5 – $25 / month</td>
+        <td>Workers Standard + overage</td>
+        <td class="note">KV write overage at $5/million</td>
+      </tr>
+      <tr>
+        <td>500,000+ requests</td>
+        <td class="cost-val">Contact Cloudflare</td>
+        <td>Enterprise Plan</td>
+        <td class="note">Volume discounts, SLA guarantees</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="info-box blue">
+    <div class="info-box-icon">💰</div>
+    <div class="info-box-content">
+      <div class="info-box-title">Cost Perspective</div>
+      <div class="info-box-body">For context: a typical mid-size company processes 50–200 NDAs per month. At that volume, the entire infrastructure platform cost is <strong>$5/month</strong> — compared to $200–$2,000/month for equivalent traditional server hosting. Cloudflare's pricing is per-invocation with no idle cost, making it uniquely suited for intake forms with irregular submission patterns.</div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Extreme Networks — External NDA Intake &amp; Leah CLM Integration</span>
+    <span>Page 6 of 6 &nbsp;|&nbsp; Confidential &nbsp;|&nbsp; Pricing source: developers.cloudflare.com/workers/platform/pricing</span>
+  </div>
+</div>
+
+</body>
+</html>

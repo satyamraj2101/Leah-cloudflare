@@ -1,0 +1,5 @@
+# Copy this file to .dev.vars and fill in your real credentials
+# .dev.vars is used by `wrangler pages dev` for local secrets (never commit this file)
+
+LEAH_USERNAME=your-leah-service-account@integreon.com
+LEAH_PASSWORD=your-password-here
